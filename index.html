@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ArcadeForge — Describe a Game, Play It Instantly</title>
+    <meta name="description" content="Describe any browser game idea, generate a self-contained playable HTML5 Canvas game, remix mechanics, and share via URL with Pollinations BYOP." />
+    <link rel="stylesheet" href="./styles.css" />
+    <script defer src="https://cdn.jsdelivr.net/npm/@pollinations/ui@0.1.0-alpha.20/dist/connect.js"></script>
+</head>
+<body>
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-logo">AF</div>
+            <div>
+                <h1>ArcadeForge</h1>
+                <p>Describe a Dream Game &rarr; Play &amp; Remix Instantly · Powered by <a href="https://pollinations.ai/?ref=badge" target="_blank" rel="noopener">pollinations.ai</a></p>
+            </div>
+        </div>
+        <div class="auth-cluster">
+            <span id="auth-status" class="pill">Demo Mode · Sign in to forge with AI</span>
+            <polli-connect app-key="pk_MGURr39qJEnVNdW5" budget="5" expiry="7" models="text,image"></polli-connect>
+        </div>
+    </header>
+
+    <main class="studio-grid">
+        <aside class="panel controls-panel">
+            <section class="block">
+                <h2>1. Describe Your Game</h2>
+                <textarea id="dream-input" rows="4" placeholder="Example: Cozy rooftop pigeon courier dodging gusts of wind while dropping letters onto lit chimneys with combo points..."></textarea>
+                <div class="chip-row" id="vibe-chips">
+                    <button type="button" class="chip" data-dream="Retro pixel space courier dodging solar flares and towing cargo pods between stations with fuel pickups and thruster boost.">Space Courier</button>
+                    <button type="button" class="chip" data-dream="Cozy botanical frog hopping across drifting lilypads catching fireflies at dusk while avoiding ripples from snapping koi.">Lilypad Firefly</button>
+                    <button type="button" class="chip" data-dream="Cyberpunk laser-ricochet puzzle where mirrors rotate on click to guide a neon photon beam into three crystal cores.">Photon Ricochet</button>
+                    <button type="button" class="chip" data-dream="Stealth submarine gliding through dark trench sonar rings, dodging depth charges while scanning glowing hydrothermal vents.">Trench Sonar</button>
+                </div>
+            </section>
+
+            <section class="block row-2">
+                <div>
+                    <label for="model-select">Code Model (Free)</label>
+                    <select id="model-select">
+                        <option value="openai/gpt-5.4-nano">openai/gpt-5.4-nano</option>
+                        <option value="deepseek/deepseek-v4.1-flash">deepseek/deepseek-v4.1-flash</option>
+                        <option value="z-ai/glm-5.3-flash">z-ai/glm-5.3-flash</option>
+                    </select>
+                </div>
+                <label class="toggle-box">
+                    <input type="checkbox" id="backdrop-toggle" />
+                    <span>AI Canvas Backdrop<br /><small>tongyi-mai/z-image-turbo</small></span>
+                </label>
+            </section>
+
+            <div class="actions">
+                <button id="btn-generate" class="btn btn-primary" type="button">Generate Playable Game (BYOP)</button>
+            </div>
+
+            <section class="block">
+                <h2>2. Remix / Tweak Active Game</h2>
+                <div class="remix-row">
+                    <input id="remix-input" type="text" placeholder="e.g. Add double-jump, boss wave at 100 pts, or slower gravity..." />
+                    <button id="btn-remix" class="btn btn-secondary" type="button">Remix</button>
+                </div>
+                <button id="btn-autofix" class="btn btn-warn hidden" type="button">Auto-Fix Runtime Error</button>
+                <p id="error-banner" class="error-banner hidden"></p>
+            </section>
+
+            <section class="block">
+                <h2>Built-In Demo Examples (0 Pollen)</h2>
+                <p class="hint">Try instant playable examples below without spending Pollen, then remix or build your own once connected.</p>
+                <div class="demo-buttons" id="demo-list"></div>
+            </section>
+
+            <section class="block share-bar">
+                <button id="btn-share" class="btn btn-teal" type="button">Copy Playable Share Link</button>
+                <button id="btn-download" class="btn" type="button">Download .HTML</button>
+            </section>
+            <p id="status-line" class="status-line">Loaded built-in Demo: Neon Asteroid Dodger.</p>
+        </aside>
+
+        <section class="panel stage-panel">
+            <div class="stage-header">
+                <div>
+                    <h2 id="game-title">Neon Asteroid Dodger (Demo Example)</h2>
+                    <span id="game-meta" class="meta">Controls: Arrow keys / WASD or Touch · Press R to restart</span>
+                </div>
+                <div class="stage-btns">
+                    <button id="btn-restart" class="btn" type="button">Restart Frame</button>
+                    <button id="btn-toggle-code" class="btn" type="button">View Source</button>
+                </div>
+            </div>
+
+            <div class="frame-wrap">
+                <iframe id="game-frame" title="Playable Game Sandbox" sandbox="allow-scripts"></iframe>
+                <pre id="code-viewer" class="code-viewer hidden"></pre>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <a href="https://pollinations.ai/?ref=badge" target="_blank" rel="noopener">
+            <img src="https://raw.githubusercontent.com/pollinations/pollinations/main/packages/ui/src/brand/badge-made-with.svg" alt="Made with pollinations.ai" height="28" />
+        </a>
+        <p>Built for <a href="https://github.com/pollinations/pollinations/issues/20021" target="_blank" rel="noopener">Pollinations Quest #20021</a> · Bring Your Own Pollen (BYOP)</p>
+    </footer>
+
+    <script type="module" src="./app.js"></script>
+</body>
+</html>
